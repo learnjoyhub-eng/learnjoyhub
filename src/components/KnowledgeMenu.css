@@ -170,3 +170,7 @@
     padding: 20px 15px;
   }
 }
+
+.gk-workbook-topic::before {
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+}
