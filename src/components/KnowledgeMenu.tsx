@@ -20,7 +20,7 @@ const GRADE_EXTRAS = [
     grade: 'grade3',
     label: 'GK Workbook',
     icon: '🌟',
-    description: 'Body, inventors, tribes, odd one out, films & more — match, sort and ABC order!',
+    description: 'Body, inventors, sports, insects, proverbs, animals & more — match, sort and ABC order!',
   },
 ];
 
