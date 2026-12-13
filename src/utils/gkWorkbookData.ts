@@ -9,10 +9,10 @@ export interface MCQItem {
 }
 
 export type WorkbookActivity =
-  | { type: 'mcq'; kind?: string; title: string; hint: string; qs: MCQItem[] }
+  | { type: 'mcq'; kind?: string; title: string; hint: string; passage?: string[]; qs: MCQItem[] }
   | { type: 'match'; title: string; hint: string; pairs: [string, string][] }
   | { type: 'sort'; title: string; hint: string; buckets: string[]; items: [string, number][] }
-  | { type: 'order'; title: string; hint: string; sets: string[][] };
+  | { type: 'order'; kind?: string; title: string; hint: string; tryAgain?: string; allDone?: string; sets: string[][] };
 
 export interface WorkbookTopic {
   id: string;

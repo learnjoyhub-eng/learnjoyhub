@@ -204,6 +204,13 @@ const MCQ = ({ act, onPoint, onDone }: ActivityProps<Extract<WorkbookActivity, {
 
   return (
     <>
+      {act.passage && (
+        <details className="gkw-passage" open>
+          <summary>📖 Read the story (tap to hide or show)</summary>
+          {act.passage.map((para) => <p key={para}>{para}</p>)}
+          <button className="gkw-say" onClick={() => speak(act.passage!.join(' '))}>🔊 Read to me</button>
+        </details>
+      )}
       <div className="gkw-qemoji">{q.e}</div>
       <div className="gkw-qtext">
         {q.q}{' '}
@@ -350,8 +357,8 @@ const Sort = ({ act, onPoint, onDone }: ActivityProps<Extract<WorkbookActivity, 
 };
 
 /* ============ ABC order ============ */
-const OrderSet = ({ set, index, onSolved, onFb }: {
-  set: string[]; index: number; onSolved: (clean: boolean) => void; onFb: (f: Feedback) => void;
+const OrderSet = ({ set, index, tryAgain, onSolved, onFb }: {
+  set: string[]; index: number; tryAgain: string; onSolved: (clean: boolean) => void; onFb: (f: Feedback) => void;
 }) => {
   const [words] = useState(() => shuffle(set));
   const [n, setN] = useState(0);
@@ -378,7 +385,7 @@ const OrderSet = ({ set, index, onSolved, onFb }: {
                   mistake.current = true;
                   oops();
                   retrigger(e.currentTarget, 'gkw-shake');
-                  onFb({ text: 'Look at the first letters again!', ok: false });
+                  onFb({ text: tryAgain, ok: false });
                 }
               }}
             >
@@ -400,11 +407,11 @@ const Order = ({ act, onPoint, onDone }: ActivityProps<Extract<WorkbookActivity,
   return (
     <>
       {act.sets.map((set, si) => (
-        <OrderSet key={si} set={set} index={si} onFb={setFb} onSolved={(clean) => {
+        <OrderSet key={si} set={set} index={si} tryAgain={act.tryAgain ?? 'Look at the first letters again!'} onFb={setFb} onSolved={(clean) => {
           if (clean) onPoint();
           solvedRef.current += 1;
           setSolved(solvedRef.current);
-          if (solvedRef.current === act.sets.length) { setFb({ text: 'All in ABC order! 🎉', ok: true }); fanfare(); }
+          if (solvedRef.current === act.sets.length) { setFb({ text: act.allDone ?? 'All in ABC order! 🎉', ok: true }); fanfare(); }
           else setFb({ text: cheer(), ok: true });
         }} />
       ))}
@@ -428,9 +435,10 @@ interface GKWorkbookProps {
   topics?: WorkbookTopic[];
   title?: string;
   trackName?: string;
+  backHref?: string;
 }
 
-const GKWorkbook = ({ topics = GK_WORKBOOK_TOPICS, title = '🌟 My GK Quiz', trackName = 'GK Workbook' }: GKWorkbookProps) => {
+const GKWorkbook = ({ topics = GK_WORKBOOK_TOPICS, title = '🌟 My GK Quiz', trackName = 'GK Workbook', backHref = '/knowledge' }: GKWorkbookProps) => {
   const router = useRouter();
   const stars = useStars();
   const [session, setSession] = useState<Session | null>(null);
@@ -478,7 +486,7 @@ const GKWorkbook = ({ topics = GK_WORKBOOK_TOPICS, title = '🌟 My GK Quiz', tr
       <div className="gkw">
         <div className="gkw-wrap">
           <header className="gkw-top">
-            <button className="gkw-btn gkw-ghostbtn" onClick={() => router.push('/knowledge')}>← Back</button>
+            <button className="gkw-btn gkw-ghostbtn" onClick={() => router.push(backHref)}>← Back</button>
             <h1>{title}</h1>
           </header>
           <div className="gkw-hello">
@@ -532,7 +540,7 @@ const GKWorkbook = ({ topics = GK_WORKBOOK_TOPICS, title = '🌟 My GK Quiz', tr
   /* ---- activity ---- */
   const a = session.acts[session.ai];
   const kind = KIND[a.type];
-  const kindLabel = (a.type === 'mcq' && a.kind) || kind[0];
+  const kindLabel = ((a.type === 'mcq' || a.type === 'order') && a.kind) || kind[0];
   const pct = Math.round((session.ai / session.acts.length) * 100);
   const props = { onPoint: addPoint, onDone: nextAct };
   const key = `${session.ai}-${session.acts.length}`;

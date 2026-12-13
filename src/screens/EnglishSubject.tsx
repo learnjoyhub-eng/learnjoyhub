@@ -1,11 +1,13 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useSettings } from '../hooks/useSettings';
 import { trackComponentAccess } from '../utils/analytics';
 import './EnglishSubject.css';
 
 const EnglishSubject = () => {
   const router = useRouter();
+  const { settings } = useSettings();
 
   return (
     <div className="english-subject-container">
@@ -34,6 +36,23 @@ const EnglishSubject = () => {
             </div>
             <button className="start-button">Start Learning →</button>
           </div>
+
+          {settings.grade === 'grade3' && (
+            <div className="option-card" onClick={() => {
+              trackComponentAccess('English Subject', 'Pooh Gets into a Tight Hole');
+              router.push('/english/pooh');
+            }}>
+              <div className="option-icon">🍯</div>
+              <h2>Pooh Gets into a Tight Hole</h2>
+              <p>Comprehension, grammar and composition for 3rd Standard. Just tap and drag, no typing!</p>
+              <div className="option-features">
+                <span className="feature">📖 Stories</span>
+                <span className="feature">🌈 Grammar</span>
+                <span className="feature">✏️ Composition</span>
+              </div>
+              <button className="start-button">Start Learning →</button>
+            </div>
+          )}
         </div>
       </div>
     </div>

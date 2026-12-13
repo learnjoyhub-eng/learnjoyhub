@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/subjects',
     '/english',
     '/english/play',
+    '/english/pooh',
     '/maths',
     '/maths/addition',
     '/maths/subtraction',

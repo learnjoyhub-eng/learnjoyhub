@@ -121,3 +121,12 @@
 @media (max-width: 560px) {
   .gkw-match + .gkw-pool { position: sticky; bottom: 8px; z-index: 5; padding: 10px; gap: 8px; box-shadow: var(--gkw-shadow); }
 }
+
+/* Reading passage */
+.gkw-passage { background: #fffaf0; border: 2px solid #fcd9a0; border-radius: 18px; padding: 12px 16px; margin-bottom: 12px; }
+.gkw-passage summary { font-weight: 800; cursor: pointer; }
+.gkw-passage p { margin: 10px 0; }
+.gkw .gkw-passage .gkw-say { margin-left: 0; padding: 6px 14px; font-size: 17px; }
+
+/* Order buttons are tap-only, so let the page scroll when a finger starts on one. */
+.gkw .gkw-oword { touch-action: manipulation; text-align: left; cursor: pointer; }
