@@ -11,10 +11,18 @@ const colors: Record<string, string> = {
   gk: 'gk-topic',
   health: 'health-topic',
   'gk-workbook': 'gk-workbook-topic',
+  'science/light-and-sound': 'science-topic',
 };
 
 // Extra interactive quizzes that only belong to one grade.
 const GRADE_EXTRAS = [
+  {
+    value: 'science/light-and-sound',
+    grade: 'grade3',
+    label: 'Science: Light and Sound',
+    icon: '🔦',
+    description: 'Choose the best, fill up, true or false, sort and match. No typing needed!',
+  },
   {
     value: 'gk-workbook',
     grade: 'grade3',

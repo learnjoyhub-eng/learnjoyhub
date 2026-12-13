@@ -424,7 +424,13 @@ const KIND: Record<WorkbookActivity['type'], [string, string]> = {
 type SessionAct = WorkbookActivity & { topic: WorkbookTopic };
 interface Session { idx: number[]; acts: SessionAct[]; ai: number; score: number; total: number }
 
-const GKWorkbook = () => {
+interface GKWorkbookProps {
+  topics?: WorkbookTopic[];
+  title?: string;
+  trackName?: string;
+}
+
+const GKWorkbook = ({ topics = GK_WORKBOOK_TOPICS, title = '🌟 My GK Quiz', trackName = 'GK Workbook' }: GKWorkbookProps) => {
   const router = useRouter();
   const stars = useStars();
   const [session, setSession] = useState<Session | null>(null);
@@ -434,8 +440,8 @@ const GKWorkbook = () => {
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, [session?.ai, finished]);
 
   const start = (idx: number[]) => {
-    const acts = idx.flatMap((i) => GK_WORKBOOK_TOPICS[i].acts.map((a) => ({ ...a, topic: GK_WORKBOOK_TOPICS[i] })));
-    trackComponentAccess('GK Workbook', idx.length > 1 ? 'All topics' : GK_WORKBOOK_TOPICS[idx[0]].name);
+    const acts = idx.flatMap((i) => topics[i].acts.map((a) => ({ ...a, topic: topics[i] })));
+    trackComponentAccess(trackName, idx.length > 1 ? 'All topics' : topics[idx[0]].name);
     setSession({ idx, acts, ai: 0, score: 0, total: acts.reduce((t, a) => t + activitySize(a), 0) });
     setFinished(false);
   };
@@ -454,7 +460,7 @@ const GKWorkbook = () => {
       const st = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : pct > 0 ? 1 : 0;
       if (session.idx.length === 1) {
         const all = loadStars();
-        const id = GK_WORKBOOK_TOPICS[session.idx[0]].id;
+        const id = topics[session.idx[0]].id;
         all[id] = Math.max(all[id] || 0, st);
         saveStars(all);
       }
@@ -473,14 +479,14 @@ const GKWorkbook = () => {
         <div className="gkw-wrap">
           <header className="gkw-top">
             <button className="gkw-btn gkw-ghostbtn" onClick={() => router.push('/knowledge')}>← Back</button>
-            <h1>🌟 My GK Quiz</h1>
+            <h1>{title}</h1>
           </header>
           <div className="gkw-hello">
             <div className="gkw-big">🧒</div>
             <div><b>Hello, quiz champ!</b><p>Pick a topic to play. Tap the answers, or drag and drop to match.</p></div>
           </div>
           <div className="gkw-grid">
-            {GK_WORKBOOK_TOPICS.map((t, i) => {
+            {topics.map((t, i) => {
               const st = stars[t.id] || 0;
               return (
                 <button key={t.id} className="gkw-topic" style={{ background: t.color }} onClick={() => start([i])}>
@@ -493,7 +499,7 @@ const GKWorkbook = () => {
             })}
           </div>
           <div className="gkw-all">
-            <button className="gkw-btn" onClick={() => start(GK_WORKBOOK_TOPICS.map((_, i) => i))}>🏆 Play ALL topics</button>
+            <button className="gkw-btn" onClick={() => start(topics.map((_, i) => i))}>🏆 Play ALL topics</button>
           </div>
         </div>
       </div>
@@ -526,6 +532,7 @@ const GKWorkbook = () => {
   /* ---- activity ---- */
   const a = session.acts[session.ai];
   const kind = KIND[a.type];
+  const kindLabel = (a.type === 'mcq' && a.kind) || kind[0];
   const pct = Math.round((session.ai / session.acts.length) * 100);
   const props = { onPoint: addPoint, onDone: nextAct };
   const key = `${session.ai}-${session.acts.length}`;
@@ -540,7 +547,7 @@ const GKWorkbook = () => {
         </header>
         <div className="gkw-bar"><i style={{ width: `${pct}%` }} /></div>
         <div className="gkw-card">
-          <span className="gkw-kind" style={{ background: kind[1] }}>{kind[0]}</span>
+          <span className="gkw-kind" style={{ background: kind[1] }}>{kindLabel}</span>
           <h2>{a.title}</h2>
           <p className="gkw-hint">{a.hint}</p>
           {a.type === 'mcq' && <MCQ key={key} act={a} {...props} />}

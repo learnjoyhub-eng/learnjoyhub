@@ -116,3 +116,8 @@
   .gkw-qtext { font-size: 21px; }
   .gkw-top h1 { font-size: 22px; }
 }
+
+/* Long matching lists scroll on phones: keep the word tray in view next to the boxes. */
+@media (max-width: 560px) {
+  .gkw-match + .gkw-pool { position: sticky; bottom: 8px; z-index: 5; padding: 10px; gap: 8px; box-shadow: var(--gkw-shadow); }
+}
