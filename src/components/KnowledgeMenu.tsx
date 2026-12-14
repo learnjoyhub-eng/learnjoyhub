@@ -12,10 +12,18 @@ const colors: Record<string, string> = {
   health: 'health-topic',
   'gk-workbook': 'gk-workbook-topic',
   'science/light-and-sound': 'science-topic',
+  social: 'gk-topic',
 };
 
 // Extra interactive quizzes that only belong to one grade.
 const GRADE_EXTRAS = [
+  {
+    value: 'social',
+    grade: 'grade3',
+    label: 'Social Studies',
+    icon: '🗺️',
+    description: 'Transport, communication, timelines and Indian history. Just tap and drag!',
+  },
   {
     value: 'science/light-and-sound',
     grade: 'grade3',

@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/knowledge/science',
     '/knowledge/science/light-and-sound',
     '/knowledge/gk',
+    '/knowledge/social',
     '/knowledge/health',
     '/knowledge/gk-workbook',
     '/numerology',
