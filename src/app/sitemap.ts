@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/maths/multiplication/problems',
     '/maths/division',
     '/maths/division/problems',
+    '/maths/division/chapter',
     '/maths/tables',
     '/knowledge',
     '/knowledge/science',

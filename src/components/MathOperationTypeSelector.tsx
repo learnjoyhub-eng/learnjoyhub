@@ -4,15 +4,16 @@ import { useState } from 'react';
 import './MathOperationTypeSelector.css';
 
 type MathOperation = 'multiplication' | 'division';
-type OperationMode = 'tables' | 'problems';
+type OperationMode = 'tables' | 'problems' | 'chapter';
 
 interface MathOperationTypeSelectorProps {
   operation: MathOperation;
   onSelectMode: (mode: OperationMode) => void;
   onBack: () => void;
+  showChapter?: boolean;
 }
 
-const MathOperationTypeSelector = ({ operation, onSelectMode, onBack }: MathOperationTypeSelectorProps) => {
+const MathOperationTypeSelector = ({ operation, onSelectMode, onBack, showChapter = false }: MathOperationTypeSelectorProps) => {
   const [hoveredMode, setHoveredMode] = useState<OperationMode | null>(null);
 
   const operationTitle = operation === 'multiplication' ? '✖️ Multiplication' : '➗ Division';
@@ -54,6 +55,21 @@ const MathOperationTypeSelector = ({ operation, onSelectMode, onBack }: MathOper
             <div className="example">Example: 48 {operationSymbol} 6 = ?</div>
             <button className="start-button">Start</button>
           </div>
+
+          {showChapter && (
+            <div
+              className={`operation-type-card ${hoveredMode === 'chapter' ? 'hovered' : ''}`}
+              onClick={() => onSelectMode('chapter')}
+              onMouseEnter={() => setHoveredMode('chapter')}
+              onMouseLeave={() => setHoveredMode(null)}
+            >
+              <div className="operation-type-icon">🧩</div>
+              <h2>Division Chapter</h2>
+              <p>Terms, facts, remainders and story sums</p>
+              <div className="example">3rd Standard · just tap and drag</div>
+              <button className="start-button">Start</button>
+            </div>
+          )}
         </div>
       </div>
     </div>
