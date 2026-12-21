@@ -1,11 +1,12 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useSettings } from '../hooks/useSettings';
 import { trackComponentAccess } from '../utils/analytics';
 import type { MathsSubtopic } from '../types';
 import '../screens/MathsSubject.css';
 
-const topics: { id: MathsSubtopic; title: string; icon: string; description: string; color: string }[] = [
+const topics: { id: MathsSubtopic | 'money'; grade3Only?: boolean; title: string; icon: string; description: string; color: string }[] = [
   {
     id: 'addition',
     title: 'Addition',
@@ -34,10 +35,19 @@ const topics: { id: MathsSubtopic; title: string; icon: string; description: str
     description: 'Learn division concepts and long division',
     color: 'division-topic',
   },
+  {
+    id: 'money',
+    title: 'Money',
+    icon: '💰',
+    description: 'Rupees and paise, bills and shopping sums',
+    color: 'addition-topic',
+    grade3Only: true,
+  },
 ];
 
 const MathsMenu = () => {
   const router = useRouter();
+  const { settings } = useSettings();
 
   return (
     <div className="maths-subject-container">
@@ -52,7 +62,7 @@ const MathsMenu = () => {
         </div>
 
         <div className="maths-topics">
-          {topics.map((topic) => (
+          {topics.filter((t) => !t.grade3Only || settings.grade === 'grade3').map((topic) => (
             <div
               key={topic.id}
               className={`topic-card ${topic.color}`}
