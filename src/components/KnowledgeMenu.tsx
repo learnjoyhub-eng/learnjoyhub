@@ -13,10 +13,18 @@ const colors: Record<string, string> = {
   'gk-workbook': 'gk-workbook-topic',
   'science/light-and-sound': 'science-topic',
   social: 'gk-topic',
+  computer: 'science-topic',
 };
 
 // Extra interactive quizzes that only belong to one grade.
 const GRADE_EXTRAS = [
+  {
+    value: 'computer',
+    grade: 'grade3',
+    label: 'Computer: MS Word and Tux Paint',
+    icon: '💻',
+    description: 'Shortcut keys, fonts, toolbar and Tux Paint tools. Just tap and drag!',
+  },
   {
     value: 'social',
     grade: 'grade3',
